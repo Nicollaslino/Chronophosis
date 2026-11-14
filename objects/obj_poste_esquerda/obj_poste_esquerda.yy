@@ -9,7 +9,10 @@
     "name":"Fontes_Luz",
     "path":"folders/Objects/Fontes_Luz.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_decoracao_pai",
+    "path":"objects/obj_decoracao_pai/obj_decoracao_pai.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

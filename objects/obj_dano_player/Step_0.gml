@@ -17,7 +17,11 @@ for (var i = 0; i < ds_list_size(_lista); i++)
 	 // Será dado o dano
 	 with(_atual)
 	 {
-		troca_estado(estado_hurt);
+		if (!dead)
+		{
+		  //Chamando o metodo que lida com o dano
+		  lida_dano(, other.dano_poise);
+		}
 	 }
    }
 }

@@ -1,0 +1,1 @@
+if (path_exists(caminho)) path_delete(caminho);
