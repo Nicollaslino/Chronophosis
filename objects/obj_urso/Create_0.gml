@@ -185,7 +185,7 @@ estado_attack.roda = function()
     if (dano == noone && image_index >= 1)
     {
         dano = instance_create_depth(_dano_x, _dano_y, depth, obj_dano_inimigo);
-        dano.dano = dano_valor;
+        dano.dano = dano_valor * fator_dano;
         dano.image_xscale = 1.5;
         dano.image_yscale = 1.5;
     }
@@ -329,3 +329,9 @@ estado_hunt.roda = function()
 
 // Inicia a máquina de estados
 inicia_estado(estado_idle);
+
+
+xp_valor = 48;
+couro_min    = 2;
+couro_max    = 3;
+couro_chance = 1;

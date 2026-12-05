@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"slime_ia_step",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"slime_ia_step",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

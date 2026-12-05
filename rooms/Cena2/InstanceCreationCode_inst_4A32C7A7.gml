@@ -1,1 +1,0 @@
-meu_tempo = "passado";

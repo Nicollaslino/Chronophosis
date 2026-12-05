@@ -1,0 +1,1 @@
+ baus_cria("floresta");

@@ -1,11 +1,11 @@
 {
-  "$GMNotes":"v1",
+  "$GMNotes":"v2",
   "%Name":"ReadMe",
   "name":"ReadMe",
   "openedOnFirstLoad":true,
   "parent":{
-    "name":"RPG Starter Pack",
-    "path":"RPG Starter Pack.yyp",
+    "name":"Echoes - Ruínas_do_Tempo",
+    "path":"Echoes - Ruínas_do_Tempo.yyp",
   },
   "resourceType":"GMNotes",
   "resourceVersion":"2.0",

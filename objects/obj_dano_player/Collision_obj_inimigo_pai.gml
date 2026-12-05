@@ -1,5 +1,4 @@
-if (!other.is_hurt && !other.dead) {
-    other.vida -= 1;     
+if (!other.is_hurt && !other.dead) {    
     other.is_hurt = true;  
     other.alarm[0] = 15; // Garante que o alarme resete o is_hurt depois de 15 frames
     

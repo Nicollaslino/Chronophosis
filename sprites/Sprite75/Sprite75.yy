@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"RPG Starter Pack",
-    "path":"RPG Starter Pack.yyp",
+    "name":"Echoes - Ruínas_do_Tempo",
+    "path":"Echoes - Ruínas_do_Tempo.yyp",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -1,1 +1,1 @@
-room_goto(Cena2);
+room_goto(Floresta);

@@ -1,3 +1,5 @@
+if (global.tempo_cd > 0) global.tempo_cd--;
+
 if (global.aviso_tempo_timer > 0)
 {
     global.aviso_tempo_timer--;
@@ -9,9 +11,47 @@ if (global.flash_tempo_alpha > 0)
     global.flash_tempo_alpha = lerp(global.flash_tempo_alpha, 0, 0.12);
     if (global.flash_tempo_alpha < 0.01) global.flash_tempo_alpha = 0;
 }
+global.dbg_bloqueado = false;
+global.dbg_culpado   = noone;
+global.dbg_jog       = noone;
+
+if (instance_exists(obj_player) && variable_global_exists("col_passado"))
+{
+    var _lista = global.no_passado ? global.col_presente : global.col_passado;
+
+    with (obj_player)
+    {
+        var _l = bbox_left   - 4;
+        var _t = bbox_top    - 4;
+        var _r = bbox_right  + 4;
+        var _b = bbox_bottom + 4;
+        global.dbg_jog = [_l, _t, _r, _b];
+
+        for (var _k = 0; _k < array_length(_lista); _k++)
+        {
+            var _c = _lista[_k];
+            var _cruza_x = (_l <= _c[2]) && (_r >= _c[0]);
+            var _cruza_y = (_t <= _c[3]) && (_b >= _c[1]);
+
+            if (_cruza_x && _cruza_y)
+            {
+                global.dbg_bloqueado = true;
+                global.dbg_culpado   = _c;
+                break;
+            }
+        }
+    }
+}
+
+if (room == Neve)
+{
+    global.no_passado = true;
+    if (keyboard_check_pressed(ord("E")) && !menu_aberto()) mostra_msg("O tempo esta travado aqui!");
+    exit;
+}
 
 // A viagem só roda quando a tecla E for pressionada!
-if (keyboard_check_pressed(ord("E")))
+if (keyboard_check_pressed(ord("E")) && !menu_aberto() && global.tempo_cd <= 0)
 {
     var _vai_para_passado = !global.no_passado;
     var _tempo_destino    = _vai_para_passado ? "passado" : "presente";
@@ -31,6 +71,7 @@ if (keyboard_check_pressed(ord("E")))
     instance_activate_object(obj_colisao_passado);
     instance_activate_object(obj_colisao_presente);
     instance_activate_object(obj_decoracao_pai);
+	instance_activate_object(obj_colisao_caverna);
 
     // Filtra decorações temporariamente para o destino
     with (obj_decoracao_pai)
@@ -42,21 +83,7 @@ if (keyboard_check_pressed(ord("E")))
         if (meu_tempo != _tempo_destino) instance_deactivate_object(id);
     }
 
-        // 2. Testa colisão APENAS quando estiver tentando ir para o passado
-    if (_vai_para_passado && instance_exists(obj_player))
-    {
-        with (obj_player)
-        {
-            if (place_meeting(x, y, [obj_colisao_passado, obj_decoracao_pai]) ||
-                place_meeting(x + 8, y, [obj_colisao_passado, obj_decoracao_pai]) ||
-                place_meeting(x - 8, y, [obj_colisao_passado, obj_decoracao_pai]) ||
-                place_meeting(x, y + 8, [obj_colisao_passado, obj_decoracao_pai]) ||
-                place_meeting(x, y - 8, [obj_colisao_passado, obj_decoracao_pai]))
-            {
-                _pode_viajar = false;
-            }
-        }
-    }
+     if (global.dbg_bloqueado) _pode_viajar = false;
 
     // Se o player detectou bloqueio na Cena1, impede a viagem ANTES de filtrar as colisões!
     if (variable_global_exists("bloqueio_cena1") && global.bloqueio_cena1)
@@ -89,6 +116,7 @@ if (keyboard_check_pressed(ord("E")))
 
     // 5. CAMINHO LIVRE! Confirma a viagem, dispara o flash e troca o cenário
     global.no_passado = _vai_para_passado;
+	global.tempo_cd = max(180, 480 - global.h_cooldown * 60);   // 8 s, menos 1 s por nível (mínimo 3 s)
     global.aviso_tempo_timer = 0;
     global.flash_tempo_alpha = 0.85;
     // audio_play_sound(snd_viagem_tempo, 1, false);
@@ -98,9 +126,9 @@ if (keyboard_check_pressed(ord("E")))
     if (layer_exists(layer_get_id("Grupo_Passado")))  layer_set_visible("Grupo_Passado", global.no_passado);
 
     // Troca Camadas soltas (Cena2)
-    var _camadas_presente = ["base", "ponte", "Assets_1", "chao", "agua", "fundo", "efeitos_agua"];
-    var _camadas_passado  = ["base_passado", "chao_passado", "agua_passado", "fundo_passado", "efeitos_agua_passado"];
-
+   var _camadas_presente = ["base", "ponte", "Assets_1", "chao", "agua", "fundo", "efeitos_agua", "caverna_presente"];
+   var _camadas_passado = ["base_passado", "chao_passado", "agua_passado", "fundo_passado", "efeitos_agua_passado", "caverna_passado"];	
+	
     for (var i = 0; i < array_length(_camadas_presente); i++)
     {
         var _id_pres = layer_get_id(_camadas_presente[i]);
@@ -115,8 +143,13 @@ if (keyboard_check_pressed(ord("E")))
 
     // 6. Alterna INIMIGOS
     instance_activate_object(obj_inimigo_pai);
-    with (obj_inimigo_pai)
-    {
-        if (meu_tempo != _tempo_final) instance_deactivate_object(id);
-    }
+	with (obj_inimigo_pai)
+	{
+	    visible = (meu_tempo == _tempo_final);
+
+	    if (meu_tempo != _tempo_final)
+	    {
+	        instance_deactivate_object(id);
+	    }
+	}
 }

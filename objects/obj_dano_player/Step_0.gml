@@ -20,7 +20,8 @@ for (var i = 0; i < ds_list_size(_lista); i++)
 		if (!dead)
 		{
 		  //Chamando o metodo que lida com o dano
-		  lida_dano(, other.dano_poise);
+		  lida_dano(other.dano, other.dano_poise);
+
 		}
 	 }
    }

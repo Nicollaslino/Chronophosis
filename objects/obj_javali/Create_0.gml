@@ -137,7 +137,7 @@ estado_attack.roda = function()
     if (dano == noone && image_index >= 2)
     {
         dano = instance_create_depth(_dano_x, _dano_y, depth, obj_dano_inimigo);
-        dano.dano = dano_valor;
+        dano.dano = dano_valor * fator_dano;
     }    
     
     if (image_index + image_speed >= image_number)

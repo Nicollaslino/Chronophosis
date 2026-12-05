@@ -1,3 +1,8 @@
+global.col_passado  = [];
+global.col_presente = [];
+with (obj_colisao_passado)  array_push(global.col_passado,  [bbox_left, bbox_top, bbox_right, bbox_bottom]);
+with (obj_colisao_presente) array_push(global.col_presente, [bbox_left, bbox_top, bbox_right, bbox_bottom]);
+
 global.no_passado = false;
 global.aviso_tempo_timer = 0;
 
@@ -24,9 +29,20 @@ for (var i = 0; i < array_length(_camadas_passado); i++)
 // 3. Desativa inimigos, decorações e colisões do passado
 with (obj_inimigo_pai)
 {
-    if (meu_tempo == "passado") instance_deactivate_object(id);
-}
+    if (!variable_instance_exists(id, "meu_tempo"))
+    {
+        meu_tempo = "presente";
+    }
 
+    if (meu_tempo == "passado")
+    {
+        instance_deactivate_object(id);
+    }
+}
+with (obj_inimigo_pai)
+{
+    visible = (meu_tempo == "presente");
+}
 var _lay_dec_pass = layer_get_id("decoracao_passado");
 var _lay_inst_2 = layer_get_id("Instances_2");
 if (layer_exists(_lay_inst_2)) instance_activate_layer(_lay_inst_2);
@@ -42,7 +58,3 @@ with (obj_decoracao_pai)
 
 instance_deactivate_object(obj_colisao_passado);
 instance_activate_object(obj_colisao_presente);
-show_debug_message("=== CENA 1 INICIOU ===");
-show_debug_message("Grupo Presente existe? " + string(layer_exists(layer_get_id("Grupo_Presente"))));
-show_debug_message("Colisoes Passado na Cena 1: " + string(instance_number(obj_colisao_passado)));
-
